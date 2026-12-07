@@ -71,6 +71,246 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-ts-syntax-guide" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/08/ts-syntax-guide/" class="article-date">
+  <time class="dt-published" datetime="2026-12-07T16:46:00.000Z" itemprop="datePublished">2026-12-08</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/08/ts-syntax-guide/">TypeScript 全语法速查手册</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="TypeScript-全语法速查手册"><a href="#TypeScript-全语法速查手册" class="headerlink" title="TypeScript 全语法速查手册"></a>TypeScript 全语法速查手册</h1><blockquote>
+<p>本文档对应可运行代码文件：<a href="./ts-syntax-guide.ts">ts-syntax-guide.ts</a>，适合日常查阅与快速复习。</p>
+</blockquote>
+<hr>
+<h2 id="运行与类型验证方式"><a href="#运行与类型验证方式" class="headerlink" title="运行与类型验证方式"></a>运行与类型验证方式</h2><h3 id="一、运行方式"><a href="#一、运行方式" class="headerlink" title="一、运行方式"></a>一、运行方式</h3><ol>
+<li><strong>使用 Node.js（v22.6+ &#x2F; v24+）</strong>：因代码中包含 <code>enum</code>、<code>namespace</code> 与参数属性，需加上类型转换参数：<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">node <span class="literal">--experimental-transform-types</span> ts<span class="literal">-syntax-guide</span>.ts</span><br></pre></td></tr></table></figure></li>
+<li><strong>使用 <code>tsx</code>（推荐，免配置直接运行）</strong>：<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx tsx ts<span class="literal">-syntax-guide</span>.ts</span><br></pre></td></tr></table></figure></li>
+<li><strong>传统编译后运行（需先安装 <code>typescript</code>）</strong>：<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx tsc ts<span class="literal">-syntax-guide</span>.ts</span><br><span class="line">node ts<span class="literal">-syntax-guide</span>.js</span><br></pre></td></tr></table></figure></li>
+</ol>
+<h3 id="二、类型检查-验证方式"><a href="#二、类型检查-验证方式" class="headerlink" title="二、类型检查 &#x2F; 验证方式"></a>二、类型检查 &#x2F; 验证方式</h3><ol>
+<li><strong>编辑器检查</strong>：直接在 VS Code 中打开 <a href="./ts-syntax-guide.ts">ts-syntax-guide.ts</a> 即可实时查看类型错误提示。</li>
+<li><strong>命令行检查（仅校验类型，不生成 <code>.js</code> 文件）</strong>：<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx tsc <span class="literal">--noEmit</span> ts<span class="literal">-syntax-guide</span>.ts</span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ul>
+<li><a href="#1-%E5%9F%BA%E7%A1%80%E7%B1%BB%E5%9E%8B">1. 基础类型</a></li>
+<li><a href="#2-%E6%95%B0%E7%BB%84%E4%B8%8E%E5%85%83%E7%BB%84">2. 数组与元组</a></li>
+<li><a href="#3-%E5%AD%97%E9%9D%A2%E9%87%8F%E8%81%94%E5%90%88%E4%BA%A4%E5%8F%89%E7%B1%BB%E5%9E%8B%E4%B8%8E-as-const">3. 字面量、联合、交叉类型与 <code>as const</code></a></li>
+<li><a href="#4-%E6%8E%A5%E5%8F%A3-interface-%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%88%AB%E5%90%8D-type">4. 接口 (<code>interface</code>) 与类型别名 (<code>type</code>)</a></li>
+<li><a href="#5-%E6%9E%9A%E4%B8%BE-enum">5. 枚举 (<code>enum</code>)</a></li>
+<li><a href="#6-%E5%87%BD%E6%95%B0">6. 函数</a></li>
+<li><a href="#7-%E7%B1%BB%E5%9E%8B%E6%96%AD%E8%A8%80%E9%9D%9E%E7%A9%BA%E6%96%AD%E8%A8%80%E4%B8%8E-satisfies">7. 类型断言、非空断言与 <code>satisfies</code></a></li>
+<li><a href="#8-%E7%B1%BB%E5%9E%8B%E6%94%B6%E7%AA%84%E4%B8%8E%E7%B1%BB%E5%9E%8B%E5%AE%88%E5%8D%AB">8. 类型收窄与类型守卫</a></li>
+<li><a href="#9-%E7%B1%BB%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1">9. 类与面向对象</a></li>
+<li><a href="#10-%E6%B3%9B%E5%9E%8B-generics">10. 泛型 (<code>Generics</code>)</a></li>
+<li><a href="#11-%E9%AB%98%E7%BA%A7%E7%B1%BB%E5%9E%8B%E6%93%8D%E4%BD%9C">11. 高级类型操作</a></li>
+<li><a href="#12-%E5%B8%B8%E7%94%A8%E5%86%85%E7%BD%AE%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%9E%8B">12. 常用内置工具类型</a></li>
+<li><a href="#13-%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B%E4%B8%8E-promise">13. 异步编程与 <code>Promise</code></a></li>
+<li><a href="#14-%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%87%BA%E7%B1%BB%E5%9E%8Bnamespace-%E4%B8%8E-declare">14. 模块导出类型、<code>namespace</code> 与 <code>declare</code></a></li>
+</ul>
+<hr>
+<h2 id="1-基础类型"><a href="#1-基础类型" class="headerlink" title="1. 基础类型"></a>1. 基础类型</h2><p>TS 支持 JS 的全部基础类型，并补充了 <code>any</code>、<code>unknown</code>、<code>void</code>、<code>never</code> 等类型控制关键字；当变量赋初值时，TS 也会自动进行<strong>类型推断</strong>。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="attr">str</span>: <span class="built_in">string</span> = <span class="string">&quot;Hello TypeScript&quot;</span>;     <span class="comment">// 字符串</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">num</span>: <span class="built_in">number</span> = <span class="number">42</span>;                     <span class="comment">// 数字（整数、浮点数、十六进制等）</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">isDone</span>: <span class="built_in">boolean</span> = <span class="literal">true</span>;               <span class="comment">// 布尔值</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">big</span>: <span class="built_in">bigint</span> = <span class="number">9007199254740991n</span>;      <span class="comment">// 大整数（需要 ES2020+）</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">sym</span>: <span class="built_in">symbol</span> = <span class="title class_">Symbol</span>(<span class="string">&quot;unique&quot;</span>);       <span class="comment">// 唯一值符号</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">n</span>: <span class="literal">null</span> = <span class="literal">null</span>;                       <span class="comment">// 空值</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">u</span>: <span class="literal">undefined</span> = <span class="literal">undefined</span>;             <span class="comment">// 未定义</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">let</span> inferredStr = <span class="string">&quot;自动推断为 string&quot;</span>;      <span class="comment">// 自动推断为 string</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="特殊类型对比"><a href="#特殊类型对比" class="headerlink" title="特殊类型对比"></a>特殊类型对比</h3><table>
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">含义</th>
+<th align="left">使用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>any</code></td>
+<td align="left">关闭类型检查，可任意赋值和调用</td>
+<td align="left">临时迁移旧 JS 代码（尽量少用）</td>
+</tr>
+<tr>
+<td align="left"><code>unknown</code></td>
+<td align="left">类型安全的 <code>any</code>，使用前必须先做类型收窄</td>
+<td align="left">接收未知来源的外部数据（如 API &#x2F; <code>JSON.parse</code>）</td>
+</tr>
+<tr>
+<td align="left"><code>void</code></td>
+<td align="left">函数没有返回值</td>
+<td align="left">事件回调、日志打印函数</td>
+</tr>
+<tr>
+<td align="left"><code>never</code></td>
+<td align="left">永远不会正常返回</td>
+<td align="left">抛出异常的函数、死循环、<code>switch</code> 穷尽性检查</td>
+</tr>
+</tbody></table>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> <span class="attr">safeUnknown</span>: <span class="built_in">unknown</span> = <span class="string">&quot;TypeScript&quot;</span>;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> safeUnknown === <span class="string">&quot;string&quot;</span>) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(safeUnknown.<span class="title function_">toUpperCase</span>()); <span class="comment">// 收窄后才可安全调用字符串方法</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">logMsg</span>(<span class="params"><span class="attr">msg</span>: <span class="built_in">string</span></span>): <span class="built_in">void</span> &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(msg);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">throwError</span>(<span class="params"><span class="attr">message</span>: <span class="built_in">string</span></span>): <span class="built_in">never</span> &#123;</span><br><span class="line">  <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(message);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="2-数组与元组"><a href="#2-数组与元组" class="headerlink" title="2. 数组与元组"></a>2. 数组与元组</h2><ul>
+<li><strong>数组</strong>：元素类型相同，长度不固定。</li>
+<li><strong>元组（Tuple）</strong>：固定长度、且每个位置类型确定的数组，支持可选元素、具名元素和剩余元素。</li>
+</ul>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="attr">numArr1</span>: <span class="built_in">number</span>[] = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];                <span class="comment">// 写法一（推荐）</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">numArr2</span>: <span class="title class_">Array</span>&lt;<span class="built_in">number</span>&gt; = [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>];           <span class="comment">// 写法二：泛型写法</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">readonlyArr</span>: <span class="keyword">readonly</span> <span class="built_in">number</span>[] = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];   <span class="comment">// 只读数组，不能 push/修改</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 元组</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">userTuple</span>: [<span class="built_in">string</span>, <span class="built_in">number</span>] = [<span class="string">&quot;Alice&quot;</span>, <span class="number">25</span>];</span><br><span class="line"><span class="keyword">const</span> <span class="attr">point</span>: [<span class="attr">x</span>: <span class="built_in">number</span>, <span class="attr">y</span>: <span class="built_in">number</span>, <span class="attr">z</span>?: <span class="built_in">number</span>] = [<span class="number">10</span>, <span class="number">20</span>]; <span class="comment">// 具名 + 可选元素</span></span><br><span class="line"><span class="keyword">const</span> <span class="attr">tupleWithRest</span>: [<span class="built_in">string</span>, ...<span class="built_in">number</span>[]] = [<span class="string">&quot;scores&quot;</span>, <span class="number">90</span>, <span class="number">95</span>, <span class="number">100</span>];</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-字面量、联合、交叉类型与-as-const"><a href="#3-字面量、联合、交叉类型与-as-const" class="headerlink" title="3. 字面量、联合、交叉类型与 as const"></a>3. 字面量、联合、交叉类型与 <code>as const</code></h2><figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 字面量类型：限制为具体的某个值</span></span><br><span class="line"><span class="keyword">let</span> <span class="attr">direction</span>: <span class="string">&quot;up&quot;</span> | <span class="string">&quot;down&quot;</span> | <span class="string">&quot;left&quot;</span> | <span class="string">&quot;right&quot;</span> = <span class="string">&quot;up&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 联合类型 (|)：表示“或”的关系</span></span><br><span class="line"><span class="keyword">let</span> <span class="attr">id</span>: <span class="built_in">string</span> | <span class="built_in">number</span> = <span class="string">&quot;A001&quot;</span>;</span><br><span class="line">id = <span class="number">1001</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 交叉类型 (&amp;)：表示“且”的关系，合并多个类型属性</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">HasName</span> = &#123; <span class="attr">name</span>: <span class="built_in">string</span> &#125;;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">HasAge</span> = &#123; <span class="attr">age</span>: <span class="built_in">number</span> &#125;;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Person</span> = <span class="title class_">HasName</span> &amp; <span class="title class_">HasAge</span>;</span><br><span class="line"><span class="keyword">const</span> <span class="attr">p1</span>: <span class="title class_">Person</span> = &#123; <span class="attr">name</span>: <span class="string">&quot;Bob&quot;</span>, <span class="attr">age</span>: <span class="number">30</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// as const（常量断言）：转为深度只读的精确字面量类型</span></span><br><span class="line"><span class="keyword">const</span> config = &#123;</span><br><span class="line">  <span class="attr">env</span>: <span class="string">&quot;production&quot;</span>,</span><br><span class="line">  <span class="attr">port</span>: <span class="number">8080</span>,</span><br><span class="line">&#125; <span class="keyword">as</span> <span class="keyword">const</span>; <span class="comment">// env 为 &quot;production&quot;（而非 string），且属性全部 readonly</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="4-接口-interface-与类型别名-type"><a href="#4-接口-interface-与类型别名-type" class="headerlink" title="4. 接口 (interface) 与类型别名 (type)"></a>4. 接口 (<code>interface</code>) 与类型别名 (<code>type</code>)</h2><figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">interface</span> <span class="title class_">Animal</span> &#123;</span><br><span class="line">  <span class="keyword">readonly</span> <span class="attr">id</span>: <span class="built_in">number</span>;        <span class="comment">// 只读属性：初始化后不可修改</span></span><br><span class="line">  <span class="attr">name</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">age</span>?: <span class="built_in">number</span>;               <span class="comment">// 可选属性</span></span><br><span class="line">  [<span class="attr">extra</span>: <span class="built_in">string</span>]: <span class="built_in">unknown</span>;   <span class="comment">// 索引签名：允许额外的任意字符串键</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 接口继承</span></span><br><span class="line"><span class="keyword">interface</span> <span class="title class_">Dog</span> <span class="keyword">extends</span> <span class="title class_">Animal</span> &#123;</span><br><span class="line">  <span class="title function_">bark</span>(): <span class="built_in">void</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 声明合并：同名 interface 会自动合并</span></span><br><span class="line"><span class="keyword">interface</span> <span class="title class_">Box</span> &#123; <span class="attr">width</span>: <span class="built_in">number</span>; &#125;</span><br><span class="line"><span class="keyword">interface</span> <span class="title class_">Box</span> &#123; <span class="attr">height</span>: <span class="built_in">number</span>; &#125;</span><br><span class="line"><span class="keyword">const</span> <span class="attr">box</span>: <span class="title class_">Box</span> = &#123; <span class="attr">width</span>: <span class="number">10</span>, <span class="attr">height</span>: <span class="number">20</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// type 可用于基础类型别名、联合、元组、对象等任意类型</span></span><br><span class="line"><span class="keyword">type</span> <span class="variable constant_">ID</span> = <span class="built_in">string</span> | <span class="built_in">number</span>;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Point2D</span> = &#123; <span class="attr">x</span>: <span class="built_in">number</span>; <span class="attr">y</span>: <span class="built_in">number</span> &#125;;</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>常见选择建议</strong>：描述对象结构、需要继承或声明合并时优先用 <code>interface</code>；需要定义联合类型、元组、条件&#x2F;映射类型时用 <code>type</code>。</p>
+</blockquote>
+<hr>
+<h2 id="5-枚举-enum"><a href="#5-枚举-enum" class="headerlink" title="5. 枚举 (enum)"></a>5. 枚举 (<code>enum</code>)</h2><figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 数字枚举（默认从 0 开始自增）</span></span><br><span class="line"><span class="keyword">enum</span> <span class="title class_">Status</span> &#123;</span><br><span class="line">  <span class="title class_">Pending</span>,    <span class="comment">// 0</span></span><br><span class="line">  <span class="title class_">Success</span>,    <span class="comment">// 1</span></span><br><span class="line">  <span class="title class_">Failed</span>,     <span class="comment">// 2</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 字符串枚举（推荐，调试时值更直观）</span></span><br><span class="line"><span class="keyword">enum</span> <span class="title class_">Role</span> &#123;</span><br><span class="line">  <span class="title class_">Admin</span> = <span class="string">&quot;ADMIN&quot;</span>,</span><br><span class="line">  <span class="title class_">User</span> = <span class="string">&quot;USER&quot;</span>,</span><br><span class="line">  <span class="title class_">Guest</span> = <span class="string">&quot;GUEST&quot;</span>,</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>现代 TS 开发中也常用 <code>as const</code> 对象替代 <code>enum</code>，好处是无需额外的编译时转换。</p>
+</blockquote>
+<hr>
+<h2 id="6-函数"><a href="#6-函数" class="headerlink" title="6. 函数"></a>6. 函数</h2><p>包含参数&#x2F;返回值标注、可选参数 <code>?</code>、默认参数 <code>=</code>、剩余参数 <code>...</code>、函数类型别名、函数重载与 <code>this</code> 类型标注：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 可选参数与默认参数</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">greet</span>(<span class="params"><span class="attr">name</span>: <span class="built_in">string</span>, <span class="attr">greeting</span>: <span class="built_in">string</span> = <span class="string">&quot;你好&quot;</span>, <span class="attr">age</span>?: <span class="built_in">number</span></span>): <span class="built_in">string</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> age ? <span class="string">`<span class="subst">$&#123;greeting&#125;</span>, <span class="subst">$&#123;name&#125;</span> (<span class="subst">$&#123;age&#125;</span>岁)`</span> : <span class="string">`<span class="subst">$&#123;greeting&#125;</span>, <span class="subst">$&#123;name&#125;</span>`</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 剩余参数</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">...<span class="attr">nums</span>: <span class="built_in">number</span>[]</span>): <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> nums.<span class="title function_">reduce</span>(<span class="function">(<span class="params">acc, cur</span>) =&gt;</span> acc + cur, <span class="number">0</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 函数类型定义</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">MathOp</span> = <span class="function">(<span class="params"><span class="attr">a</span>: <span class="built_in">number</span>, <span class="attr">b</span>: <span class="built_in">number</span></span>) =&gt;</span> <span class="built_in">number</span>;</span><br><span class="line"><span class="keyword">const</span> <span class="attr">add</span>: <span class="title class_">MathOp</span> = <span class="function">(<span class="params">a, b</span>) =&gt;</span> a + b;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 函数重载：同一函数支持多种参数/返回值组合</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">formatInput</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">string</span></span>): <span class="built_in">string</span>;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">formatInput</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">number</span></span>): <span class="built_in">string</span>;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">formatInput</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">string</span> | <span class="built_in">number</span></span>): <span class="built_in">string</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">typeof</span> val === <span class="string">&quot;number&quot;</span> ? val.<span class="title function_">toFixed</span>(<span class="number">2</span>) : val.<span class="title function_">trim</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 指定 this 类型（仅编译期有效，编译后会被移除）</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">showName</span>(<span class="params"><span class="attr">this</span>: &#123; name: <span class="built_in">string</span> &#125;</span>) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="variable language_">this</span>.<span class="property">name</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="7-类型断言、非空断言与-satisfies"><a href="#7-类型断言、非空断言与-satisfies" class="headerlink" title="7. 类型断言、非空断言与 satisfies"></a>7. 类型断言、非空断言与 <code>satisfies</code></h2><ul>
+<li><strong><code>as</code></strong>：主动告诉编译器值的类型（不进行运行时转换）。</li>
+<li><strong><code>!</code></strong>：非空断言，告诉编译器该值一定不是 <code>null</code> 或 <code>undefined</code>（需谨慎使用）。</li>
+<li><strong><code>satisfies</code>（TS 4.9+）</strong>：既校验对象是否符合目标类型，又保留其更精确的字面量&#x2F;具体属性类型推断。</li>
+</ul>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="attr">someVal</span>: <span class="built_in">unknown</span> = <span class="string">&quot;hello&quot;</span>;</span><br><span class="line"><span class="keyword">const</span> <span class="attr">strLen</span>: <span class="built_in">number</span> = (someVal <span class="keyword">as</span> <span class="built_in">string</span>).<span class="property">length</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">getLength</span>(<span class="params"><span class="attr">text</span>?: <span class="built_in">string</span></span>): <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> text!.<span class="property">length</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Palette</span> = <span class="title class_">Record</span>&lt;<span class="string">&quot;red&quot;</span> | <span class="string">&quot;green&quot;</span>, <span class="built_in">string</span> | <span class="built_in">number</span>[]&gt;;</span><br><span class="line"><span class="keyword">const</span> colors = &#123;</span><br><span class="line">  <span class="attr">red</span>: [<span class="number">255</span>, <span class="number">0</span>, <span class="number">0</span>],</span><br><span class="line">  <span class="attr">green</span>: <span class="string">&quot;#00ff00&quot;</span>,</span><br><span class="line">&#125; <span class="keyword">satisfies</span> <span class="title class_">Palette</span>;</span><br><span class="line"><span class="comment">// colors.red 依然被精确推断为 number[]，可直接调用数组方法</span></span><br><span class="line">colors.<span class="property">red</span>.<span class="title function_">join</span>(<span class="string">&quot;,&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="8-类型收窄与类型守卫"><a href="#8-类型收窄与类型守卫" class="headerlink" title="8. 类型收窄与类型守卫"></a>8. 类型收窄与类型守卫</h2><p>通过控制流分析或守卫函数，把宽泛的联合&#x2F;<code>unknown</code> 类型缩小到具体类型：</p>
+<ol>
+<li><strong>判别联合类型（Discriminated Union）</strong>：通过共有的字面量属性区分类型，并用 <code>never</code> 做穷尽性检查（最常用）。</li>
+<li><strong>自定义类型谓词 <code>is</code></strong>：<code>val is string</code>。</li>
+<li><strong>断言函数 <code>asserts</code></strong>：<code>asserts val is number</code>。</li>
+<li><strong><code>in</code> &#x2F; <code>typeof</code> &#x2F; <code>instanceof</code></strong>：判断属性存在性、基本类型或实例原型。</li>
+</ol>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">type</span> <span class="title class_">Circle</span> = &#123; <span class="attr">kind</span>: <span class="string">&quot;circle&quot;</span>; <span class="attr">radius</span>: <span class="built_in">number</span> &#125;;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Square</span> = &#123; <span class="attr">kind</span>: <span class="string">&quot;square&quot;</span>; <span class="attr">side</span>: <span class="built_in">number</span> &#125;;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Shape</span> = <span class="title class_">Circle</span> | <span class="title class_">Square</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">getArea</span>(<span class="params"><span class="attr">shape</span>: <span class="title class_">Shape</span></span>): <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">switch</span> (shape.<span class="property">kind</span>) &#123;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&quot;circle&quot;</span>:</span><br><span class="line">      <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="property">PI</span> * shape.<span class="property">radius</span> ** <span class="number">2</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&quot;square&quot;</span>:</span><br><span class="line">      <span class="keyword">return</span> shape.<span class="property">side</span> ** <span class="number">2</span>;</span><br><span class="line">    <span class="attr">default</span>: &#123;</span><br><span class="line">      <span class="keyword">const</span> <span class="attr">_exhaustiveCheck</span>: <span class="built_in">never</span> = shape; <span class="comment">// 若漏掉分支，编译时报错</span></span><br><span class="line">      <span class="keyword">return</span> _exhaustiveCheck;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">isString</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">unknown</span></span>): val is <span class="built_in">string</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">typeof</span> val === <span class="string">&quot;string&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">assertIsNumber</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">unknown</span></span>): asserts val is <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> val !== <span class="string">&quot;number&quot;</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;必须是数字&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="9-类与面向对象"><a href="#9-类与面向对象" class="headerlink" title="9. 类与面向对象"></a>9. 类与面向对象</h2><p>涵盖 <code>abstract</code> 抽象类、<code>implements</code> 实现接口、访问修饰符（<code>public</code> &#x2F; <code>protected</code> &#x2F; <code>private</code> &#x2F; <code>#</code> 原生私有字段）、参数属性简写、<code>readonly</code>、<code>static</code> 与 <code>get</code>&#x2F;<code>set</code>：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">interface</span> <span class="title class_">Printable</span> &#123;</span><br><span class="line">  <span class="title function_">print</span>(): <span class="built_in">void</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">abstract</span> <span class="keyword">class</span> <span class="title class_">BaseEntity</span> &#123;</span><br><span class="line">  <span class="keyword">abstract</span> <span class="title function_">getId</span>(): <span class="built_in">string</span>; <span class="comment">// 抽象方法：子类必须实现</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">User</span> <span class="keyword">extends</span> <span class="title class_ inherited__">BaseEntity</span> <span class="keyword">implements</span> <span class="title class_">Printable</span> &#123;</span><br><span class="line">  <span class="keyword">private</span> <span class="attr">_score</span>: <span class="built_in">number</span> = <span class="number">0</span>;</span><br><span class="line">  <span class="keyword">readonly</span> <span class="attr">createdAt</span>: <span class="title class_">Date</span> = <span class="keyword">new</span> <span class="title class_">Date</span>();</span><br><span class="line">  <span class="keyword">static</span> <span class="attr">version</span>: <span class="built_in">string</span> = <span class="string">&quot;1.0&quot;</span>;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 参数属性简写：自动声明并赋值成员属性</span></span><br><span class="line">  <span class="title function_">constructor</span>(<span class="params"></span></span><br><span class="line"><span class="params">    <span class="keyword">public</span> <span class="attr">name</span>: <span class="built_in">string</span>,</span></span><br><span class="line"><span class="params">    <span class="keyword">protected</span> <span class="attr">role</span>: <span class="title class_">Role</span> = <span class="title class_">Role</span>.<span class="title class_">User</span></span></span><br><span class="line"><span class="params">  </span>) &#123;</span><br><span class="line">    <span class="variable language_">super</span>();</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="title function_">getId</span>(): <span class="built_in">string</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="string">`user-<span class="subst">$&#123;<span class="variable language_">this</span>.name&#125;</span>`</span>;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">get</span> <span class="title function_">score</span>(): <span class="built_in">number</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="variable language_">this</span>.<span class="property">_score</span>;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">set</span> <span class="title function_">score</span>(<span class="params"><span class="attr">val</span>: <span class="built_in">number</span></span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (val &gt;= <span class="number">0</span>) <span class="variable language_">this</span>.<span class="property">_score</span> = val;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="title function_">print</span>(): <span class="built_in">void</span> &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`[<span class="subst">$&#123;User.version&#125;</span>] <span class="subst">$&#123;<span class="variable language_">this</span>.name&#125;</span> (<span class="subst">$&#123;<span class="variable language_">this</span>.role&#125;</span>), score=<span class="subst">$&#123;<span class="variable language_">this</span>.score&#125;</span>`</span>);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="10-泛型-Generics"><a href="#10-泛型-Generics" class="headerlink" title="10. 泛型 (Generics)"></a>10. 泛型 (<code>Generics</code>)</h2><p>让函数、接口和类在保持强类型约束的同时复用多种类型：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 泛型函数</span></span><br><span class="line"><span class="keyword">function</span> identity&lt;T&gt;(<span class="attr">arg</span>: T): T &#123;</span><br><span class="line">  <span class="keyword">return</span> arg;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 泛型约束 (extends) + 默认泛型参数 (= string)</span></span><br><span class="line"><span class="keyword">interface</span> <span class="title class_">HasLength</span> &#123; <span class="attr">length</span>: <span class="built_in">number</span>; &#125;</span><br><span class="line"><span class="keyword">function</span> printLength&lt;T <span class="keyword">extends</span> <span class="title class_">HasLength</span> = <span class="built_in">string</span>&gt;(<span class="attr">item</span>: T): <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> item.<span class="property">length</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 结合 keyof 约束属性访问</span></span><br><span class="line"><span class="keyword">function</span> getProperty&lt;T, K <span class="keyword">extends</span> keyof T&gt;(<span class="attr">obj</span>: T, <span class="attr">key</span>: K): T[K] &#123;</span><br><span class="line">  <span class="keyword">return</span> obj[key];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 泛型接口与泛型类</span></span><br><span class="line"><span class="keyword">interface</span> <span class="title class_">ApiResponse</span>&lt;T = <span class="built_in">unknown</span>&gt; &#123;</span><br><span class="line">  <span class="attr">code</span>: <span class="built_in">number</span>;</span><br><span class="line">  <span class="attr">data</span>: T;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">DataStore</span>&lt;T&gt; &#123;</span><br><span class="line">  <span class="keyword">private</span> <span class="attr">items</span>: T[] = [];</span><br><span class="line">  <span class="title function_">add</span>(<span class="params"><span class="attr">item</span>: T</span>) &#123; <span class="variable language_">this</span>.<span class="property">items</span>.<span class="title function_">push</span>(item); &#125;</span><br><span class="line">  <span class="title function_">getAll</span>(): T[] &#123; <span class="keyword">return</span> <span class="variable language_">this</span>.<span class="property">items</span>; &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="11-高级类型操作"><a href="#11-高级类型操作" class="headerlink" title="11. 高级类型操作"></a>11. 高级类型操作</h2><figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> sampleUser = &#123; <span class="attr">name</span>: <span class="string">&quot;李四&quot;</span>, <span class="attr">age</span>: <span class="number">28</span>, <span class="attr">active</span>: <span class="literal">true</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 1) typeof：从 JS 变量提取 TS 类型</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">SampleUserType</span> = <span class="keyword">typeof</span> sampleUser;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2) keyof：获取所有键的联合类型 -&gt; &quot;name&quot; | &quot;age&quot; | &quot;active&quot;</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">UserKeys</span> = keyof <span class="title class_">SampleUserType</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3) 索引访问类型：提取单个属性类型 -&gt; number</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">AgeType</span> = <span class="title class_">SampleUserType</span>[<span class="string">&quot;age&quot;</span>];</span><br><span class="line"></span><br><span class="line"><span class="comment">// 4) 条件类型与 infer（提取内部类型）</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">IsString</span>&lt;T&gt; = T <span class="keyword">extends</span> <span class="built_in">string</span> ? <span class="string">&quot;yes&quot;</span> : <span class="string">&quot;no&quot;</span>;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">UnwrapArray</span>&lt;T&gt; = T <span class="keyword">extends</span> <span class="title class_">Array</span>&lt;infer <span class="title class_">Item</span>&gt; ? <span class="title class_">Item</span> : T;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 5) 映射类型：遍历键并批量添加/移除修饰符（+/-）</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">MyReadonly</span>&lt;T&gt; = &#123; <span class="keyword">readonly</span> [K <span class="keyword">in</span> keyof T]: T[K] &#125;;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">Mutable</span>&lt;T&gt; = &#123; -<span class="keyword">readonly</span> [K <span class="keyword">in</span> keyof T]-?: T[K] &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 6) 模板字面量类型</span></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">EventName</span> = <span class="string">&quot;click&quot;</span> | <span class="string">&quot;hover&quot;</span>;</span><br><span class="line"><span class="keyword">type</span> <span class="title class_">HandlerName</span> = <span class="string">`on<span class="subst">$&#123;Capitalize&lt;EventName&gt;&#125;</span>`</span>; <span class="comment">// &quot;onClick&quot; | &quot;onHover&quot;</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="12-常用内置工具类型"><a href="#12-常用内置工具类型" class="headerlink" title="12. 常用内置工具类型"></a>12. 常用内置工具类型</h2><table>
+<thead>
+<tr>
+<th align="left">工具类型</th>
+<th align="left">作用</th>
+<th align="left">示例结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Partial&lt;T&gt;</code></td>
+<td align="left">所有属性变为可选</td>
+<td align="left"><code>{ title?: string; ... }</code></td>
+</tr>
+<tr>
+<td align="left"><code>Required&lt;T&gt;</code></td>
+<td align="left">所有属性变为必选</td>
+<td align="left">把可选属性还原为必填</td>
+</tr>
+<tr>
+<td align="left"><code>Readonly&lt;T&gt;</code></td>
+<td align="left">所有属性变为只读</td>
+<td align="left">禁止重新赋值属性</td>
+</tr>
+<tr>
+<td align="left"><code>Pick&lt;T, K&gt;</code></td>
+<td align="left">从 <code>T</code> 中挑选指定属性 <code>K</code></td>
+<td align="left"><code>Pick&lt;Todo, &quot;title&quot; | &quot;done&quot;&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Omit&lt;T, K&gt;</code></td>
+<td align="left">从 <code>T</code> 中排除指定属性 <code>K</code></td>
+<td align="left"><code>Omit&lt;Todo, &quot;desc&quot;&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Record&lt;K, V&gt;</code></td>
+<td align="left">构造键为 <code>K</code>、值为 <code>V</code> 的对象类型</td>
+<td align="left"><code>Record&lt;&quot;admin&quot; | &quot;user&quot;, number&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Exclude&lt;T, U&gt;</code></td>
+<td align="left">从联合类型 <code>T</code> 中排除 <code>U</code></td>
+<td align="left"><code>Exclude&lt;&quot;a&quot; | &quot;b&quot;, &quot;b&quot;&gt;</code> -&gt; <code>&quot;a&quot;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Extract&lt;T, U&gt;</code></td>
+<td align="left">提取联合类型 <code>T</code> 与 <code>U</code> 的交集</td>
+<td align="left"><code>Extract&lt;&quot;a&quot; | &quot;b&quot;, &quot;b&quot; | &quot;c&quot;&gt;</code> -&gt; <code>&quot;b&quot;</code></td>
+</tr>
+<tr>
+<td align="left"><code>NonNullable&lt;T&gt;</code></td>
+<td align="left">去除 <code>null</code> 和 <code>undefined</code></td>
+<td align="left"><code>NonNullable&lt;string | null&gt;</code> -&gt; <code>string</code></td>
+</tr>
+<tr>
+<td align="left"><code>ReturnType&lt;F&gt;</code></td>
+<td align="left">获取函数类型的返回值类型</td>
+<td align="left"><code>ReturnType&lt;typeof makeObj&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Parameters&lt;F&gt;</code></td>
+<td align="left">获取函数参数组成的元组类型</td>
+<td align="left"><code>Parameters&lt;typeof makeObj&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>Awaited&lt;T&gt;</code></td>
+<td align="left">递归解包 <code>Promise</code> 内部类型</td>
+<td align="left"><code>Awaited&lt;Promise&lt;string&gt;&gt;</code> -&gt; <code>string</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="13-异步编程与-Promise"><a href="#13-异步编程与-Promise" class="headerlink" title="13. 异步编程与 Promise"></a>13. 异步编程与 <code>Promise</code></h2><p><code>async</code> 函数默认返回 <code>Promise&lt;T&gt;</code>，结合 <code>await</code> 可直接获得解包后的类型 <code>T</code>：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">fetchGreeting</span>(<span class="params"><span class="attr">name</span>: <span class="built_in">string</span></span>): <span class="title class_">Promise</span>&lt;<span class="built_in">string</span>&gt; &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>(<span class="string">`你好, <span class="subst">$&#123;name&#125;</span>`</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="14-模块导出类型、namespace-与-declare"><a href="#14-模块导出类型、namespace-与-declare" class="headerlink" title="14. 模块导出类型、namespace 与 declare"></a>14. 模块导出类型、<code>namespace</code> 与 <code>declare</code></h2><figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 仅导出/导入类型（编译后会完全移除，不产生 JS 运行时代码）</span></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">type</span> &#123; <span class="title class_">Todo</span> &#125;;</span><br><span class="line"><span class="comment">// import type &#123; Todo &#125; from &quot;./types&quot;;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 命名空间（现代项目更推荐直接用 ES Module: import/export）</span></span><br><span class="line"><span class="keyword">namespace</span> <span class="title class_">MathUtils</span> &#123;</span><br><span class="line">  <span class="keyword">export</span> <span class="keyword">const</span> <span class="variable constant_">PI</span> = <span class="number">3.14159</span>;</span><br><span class="line">  <span class="keyword">export</span> <span class="keyword">function</span> <span class="title function_">double</span>(<span class="params"><span class="attr">n</span>: <span class="built_in">number</span></span>): <span class="built_in">number</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> n * <span class="number">2</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 声明外部全局变量或第三方库类型（仅类型声明，不生成 JS 代码）</span></span><br><span class="line"><span class="comment">// declare const GLOBAL_VERSION: string;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 装饰器 (Decorators, TS 5.0+ 标准语法，用于类/方法增强，如 @sealed class Demo &#123;&#125;)</span></span><br></pre></td></tr></table></figure>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://joffyvfy.github.io/2026/12/08/ts-syntax-guide/" data-id="cuidK3j7h71EGhuE0_MwSOQA8" data-title="TypeScript 全语法速查手册" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/TypeScript/" rel="tag">TypeScript</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-我的第一篇博客" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/20/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" class="article-date">
@@ -106,7 +346,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://joffyvfy.github.io/2026/11/20/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cuidXngeCP9oPdXcizryGWZaQ" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://joffyvfy.github.io/2026/11/20/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cuid2imgQNC4aI6SZv3tqbNp1" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -159,7 +399,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://joffyvfy.github.io/2026/11/20/hello-world/" data-id="cuidmIbnfYM-wNLLdHjvM0Yq2" data-title="Hello World" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://joffyvfy.github.io/2026/11/20/hello-world/" data-id="cuid0TMG8kkbmpdkAHs0dVbea" data-title="Hello World" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -191,7 +431,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">Tags</h3>
     <div class="widget">
-      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li></ul>
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/TypeScript/" rel="tag">TypeScript</a></li></ul>
     </div>
   </div>
 
@@ -201,7 +441,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">Tag Cloud</h3>
     <div class="widget tagcloud">
-      <a href="/tags/GitHub-Pages/" style="font-size: 10px;">GitHub Pages</a> <a href="/tags/Hexo/" style="font-size: 10px;">Hexo</a>
+      <a href="/tags/GitHub-Pages/" style="font-size: 10px;">GitHub Pages</a> <a href="/tags/Hexo/" style="font-size: 10px;">Hexo</a> <a href="/tags/TypeScript/" style="font-size: 10px;">TypeScript</a>
     </div>
   </div>
 
@@ -210,7 +450,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">Archives</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
     </div>
   </div>
 
@@ -221,6 +461,10 @@
     <h3 class="widget-title">Recent Posts</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2026/12/08/ts-syntax-guide/">TypeScript 全语法速查手册</a>
+          </li>
         
           <li>
             <a href="/2026/11/20/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/">我的第一篇博客</a>
